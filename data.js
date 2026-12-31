@@ -7,9 +7,6 @@ const CONTACT = {
   email: 'monaemai2026@gmail.com'
 };
 
-// صفحات الشركة: حط اللينك بين العلامتين والزرار هيظهر لوحده.
-const COMPANY = { name: 'MUSAMER', facebook: '', instagram: 'https://www.instagram.com/musamerai/' };
-
 const CATS = [
   { id: 'all', ar: 'كله', en: 'Everything' },
   { id: 'product', ar: 'منتجات', en: 'Products' },
@@ -21,32 +18,32 @@ const CATS = [
 
 const FILMS = [
   { id: 'main', client: { ar: 'شوريل 2026', en: 'Showreel 2026' } },
-  { id: 'key', client: { ar: 'فيلم قصير', en: 'Short film' } },
-  { id: 'snap', client: { ar: 'فيلم قصير', en: 'Short film' } }
+  { id: 'key', client: { ar: 'الأبواب', en: 'The Doors' } },
+  { id: 'snap', client: { ar: 'الفرقعة', en: 'The Snap' } }
 ];
 
 const WORK = [
-  { id: 'santa', cat: 'product', client: 'DeerElixir' },
-  { id: 'ammar', cat: 'place', client: 'El Ammar Auto' },
-  { id: 'unknown', cat: 'fashion', client: 'UNKNOWN' },
   { id: 'rasees-horse', cat: 'product', client: 'Rasees Home' },
-  { id: 'hayah', cat: 'fashion', client: 'HAYAH' },
-  { id: 'shuhail-table', cat: 'product', client: { ar: 'الشهيل', en: 'Al Shuhail' } },
   { id: 'r50i', cat: 'product', client: 'Soundcore R50i' },
-  { id: 'atlets', cat: 'fashion', client: 'ATLETS' },
-  { id: 'apple', cat: 'health', client: 'EngProSoft' },
-  { id: 'cardrly-motion', cat: 'motion', client: 'Cardrly' },
-  { id: 'deer-box', cat: 'product', client: 'DeerElixir' },
-  { id: 'elegant', cat: 'fashion', client: 'Elegant' },
-  { id: 'oex-dark', cat: 'product', client: 'OEX' },
-  { id: 'homecure', cat: 'health', client: 'Home Cure' },
-  { id: 'kpr', cat: 'place', client: 'XPR Logistics' },
-  { id: 'olayan', cat: 'place', client: { ar: 'العليان للمطابخ', en: 'Al Olayan Kitchens' } },
-  { id: 'rasees-calm', cat: 'product', client: 'Rasees Home' },
-  { id: 'cardrly-steak', cat: 'place', client: 'Cardrly' },
-  { id: 'oex-school', cat: 'product', client: 'OEX' },
   { id: 'boys', cat: 'fashion', client: { ar: 'أزياء أولاد', en: 'Boyswear' } },
+  { id: 'santa', cat: 'product', client: 'DeerElixir' },
   { id: 'shuhail-majra', cat: 'product', client: { ar: 'الشهيل', en: 'Al Shuhail' } },
   { id: 'skincare', cat: 'health', client: { ar: 'عناية بالبشرة', en: 'Skin care' } },
-  { id: 'villa', cat: 'place', client: { ar: 'عقارات', en: 'Real estate' } }
+  { id: 'hayah', cat: 'fashion', client: 'HAYAH' },
+  { id: 'villa', cat: 'place', client: { ar: 'عقارات', en: 'Real estate' } },
+  { id: 'unknown', cat: 'fashion', client: 'UNKNOWN' },
+  { id: 'deer-box', cat: 'product', client: 'DeerElixir' },
+  { id: 'apple', cat: 'health', client: 'EngProSoft' },
+  { id: 'oex-school', cat: 'product', client: 'OEX' },
+  { id: 'shuhail-table', cat: 'product', client: { ar: 'الشهيل', en: 'Al Shuhail' } },
+  { id: 'elegant', cat: 'fashion', client: 'Elegant' },
+  { id: 'kpr', cat: 'place', client: 'XPR Logistics' },
+  { id: 'cardrly-motion', cat: 'motion', client: 'Cardrly' },
+  { id: 'olayan', cat: 'place', client: { ar: 'العليان للمطابخ', en: 'Al Olayan Kitchens' } },
+  { id: 'atlets', cat: 'fashion', client: 'ATLETS' },
+  { id: 'homecure', cat: 'health', client: 'Home Cure' },
+  { id: 'ammar', cat: 'place', client: 'El Ammar Auto' },
+  { id: 'cardrly-steak', cat: 'place', client: 'Cardrly' },
+  { id: 'oex-dark', cat: 'product', client: 'OEX' },
+  { id: 'rasees-calm', cat: 'product', client: 'Rasees Home' }
 ];

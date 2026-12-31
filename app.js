@@ -12,9 +12,9 @@ try { if (localStorage.getItem('lang') === 'en') lang = 'en'; } catch {}
 const time = id => { const s = Math.round(DUR[id] || 0); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
 const client = v => !v.client ? '' : typeof v.client === 'string' ? v.client : v.client[lang];
 
-function card(v) {
+function card(v, n) {
   return `<button type="button" class="card" data-play="${v.id}">
-    <span class="pic" style="display:block"><img src="c/${v.id}.jpg" alt="" loading="lazy"><span class="play">${PLAY}</span></span>
+    <span class="fr ${FILMS.includes(v) ? 'film' : ['p1', 'p2', 'p3', 'p1', 'p3', 'p1', 'p2', 'p1'][n % 8]}"><span class="pic"><img src="f/${v.id}.jpg" alt="" loading="lazy"><span class="play">${PLAY}</span></span></span>
     <span class="cap"><b>${client(v)}</b><time>${time(v.id)}</time></span></button>`;
 }
 
@@ -30,7 +30,7 @@ function drawGrid() {
 function draw() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = lang === 'ar' ? 'محمد عبدالمنعم | MUSAMER' : 'Mohamed Abdalmonaem | MUSAMER';
+  document.title = lang === 'ar' ? 'محمد عبدالمنعم | مخرج إعلانات' : 'Mohamed Abdalmonaem | Director';
   $$('[data-en]').forEach(e => { e.dataset.ar ??= e.textContent; e.textContent = e.dataset[lang]; });
   $('#lang').textContent = lang === 'ar' ? 'English' : 'عربي';
   $('#lang').lang = lang === 'ar' ? 'en' : 'ar';
@@ -51,10 +51,9 @@ function links() {
   const ar = lang === 'ar', out = 'target="_blank" rel="noopener"', wa = `https://wa.me/${CONTACT.whatsapp}`;
   $$('[data-wa]').forEach(a => { a.href = wa; });
   const social = (o, who) => ['facebook', 'instagram'].filter(k => o[k]).map(k => `<a class="btn" href="${o[k]}" ${out} aria-label="${who} ${k}">${icon(k)}${ar ? { facebook: 'فيسبوك', instagram: 'إنستجرام' }[k] : { facebook: 'Facebook', instagram: 'Instagram' }[k]}</a>`).join('');
-  const me = ar ? 'محمد' : 'Mohamed', co = social(COMPANY, COMPANY.name);
+  const me = ar ? 'محمد' : 'Mohamed';
   $('#links').innerHTML = `<a class="big" href="${wa}" ${out}>${icon('whatsapp')}<span>${ar ? 'كلمني واتساب' : 'Message me on WhatsApp'}</span><bdi dir="ltr">${CONTACT.phone}</bdi></a>
-    <div class="who">${co && `<h3>${me}</h3>`}<div class="row">${social(CONTACT, me)}</div></div>
-    ${co && `<div class="who"><h3>${COMPANY.name}</h3><div class="row">${co}</div></div>`}
+    <div class="who"><div class="row">${social(CONTACT, me)}</div></div>
     <a class="mail" dir="ltr" href="mailto:${CONTACT.email}">${CONTACT.email}</a>`;
 }
 
