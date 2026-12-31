@@ -6,8 +6,8 @@ const PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l12-
 const STOP = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>';
 const ALL = [...FILMS, ...WORK];
 const FIRST = 12;
-let lang = 'ar', cat = 'all', open = false, list = ALL, at = 0;
-try { if (localStorage.getItem('lang') === 'en') lang = 'en'; } catch {}
+let lang = 'en', cat = 'all', open = false, list = ALL, at = 0;
+try { if (sessionStorage.getItem('lang') === 'ar') lang = 'ar'; } catch {}
 
 const time = id => { const s = Math.round(DUR[id] || 0); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
 const client = v => !v.client ? '' : typeof v.client === 'string' ? v.client : v.client[lang];
@@ -123,6 +123,6 @@ document.addEventListener('click', e => {
   if (c) { cat = c.dataset.cat; $$('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b === c)); drawGrid(); }
 });
 $('#more').onclick = () => { open = true; const n = FIRST; drawGrid(); $$('#grid .card')[n]?.focus({ preventScroll: true }); };
-$('#lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('lang', lang); } catch {} draw(); };
+$('#lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { sessionStorage.setItem('lang', lang); } catch {} draw(); };
 draw();
 }
